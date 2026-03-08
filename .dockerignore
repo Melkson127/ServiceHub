@@ -1,0 +1,7 @@
+workspace/ServiceHub/node_modules
+workspace/ServiceHub/.env.local
+workspace/ServiceHub/dist
+node_modules
+npm-debug.log
+.git
+.env
