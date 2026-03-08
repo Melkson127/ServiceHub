@@ -22,11 +22,15 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /workspace/ServiceHub
 COPY ./workspace/ServiceHub/ /workspace/ServiceHub/
 
+
 # Instala dependências PHP
 RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 
 # Instala dependências Node.js
 RUN npm install --legacy-peer-deps && npm run build || true
+
+# Roda as migrations do Laravel
+RUN php artisan migrate --force || true
 
 EXPOSE 8000
 EXPOSE 5173
